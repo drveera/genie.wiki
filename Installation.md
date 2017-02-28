@@ -8,3 +8,5 @@
 
 5. install by `python setup.py install`
 
+6. install docopt `conda install docopt`
+
