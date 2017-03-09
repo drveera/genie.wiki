@@ -20,14 +20,14 @@ The json file will be used to prepare the recipes. Here is an example json file 
     "--out" : "r2",
     "pipein" : ["r1"],
     "pipe_input" : "--r1",
-    "pipe_output" : "_r1"
+    "pipe_output_suffix" : "_r1"
 }
 
 ```
 
 #### Value-pairs that are not part of the method docopt arguments. 
 
-1. `method`
-2. `pipein`
-3. `pipe_input`
-4. `pipe_output`
+1. `method`- name of the method
+2. `pipein` - a list of methods whose output can be input for this method
+3. `pipe_input` - parameter that will take the arguments from pipein
+4. `pipe_output_suffix` - a list of suffixes that will be created by the method 
