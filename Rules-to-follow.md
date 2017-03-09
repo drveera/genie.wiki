@@ -2,6 +2,9 @@
 
 ### Files to create (when adding a method to existing module)
 
+#### inside the method folder
 1. {method}.py
 2. {method}.snake
-3. {method}.json
+
+#### inside the recipe module folder
+1. {method}.json
