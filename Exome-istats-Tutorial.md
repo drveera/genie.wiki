@@ -1,0 +1,27 @@
+To run istats, you need a filter file and an optional geneset file. 
+
+### How to create a filter file?
+
+You need 2 pieces of information: exact names of the tables and exact names of the columns within each table. You can get this info from this page. 
+A filter file is a plain text file, with 2 columns (no column names). Each row in the first column should have a table name and the corresponding second column should have the expression (filter rule)
+
+An example filter file will look like this, 
+
+```
+exacnonpsych is.na(ExAC_AF)
+polysift     SIFT=="deleterious"&PolyPhen=="damaging"
+basic        is.na(MAX_AF)
+```
+It's very important that there shouldn't be any blank space within the expressions, for example, `ExAC_AF>0.001 & ExAC_AF_EAS>0.001` will not work. You should write as `ExAC_AF>0.001&ExAC_AF_EAS>0.001`
+
+### How to create a geneset file?
+
+A geneset file is just a file with list of gene symbols. 
+Example,
+
+```
+DRD4
+DUSP3
+UBTF
+STXBP5
+```
