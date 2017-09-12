@@ -29,3 +29,17 @@ STXBP5
 You can use multiple filter files and multiple geneset files in a single run. 
 
 Let's try a small tutorial.
+
+Let's filter variants that are
+ - not present in ExAC database
+ - protein truncating type (results in a gain of a stop codon)
+ - present in genes that intolerant to protein truncating variations, as predicted by pLI scores from nonpsych exac data
+
+First we will extract for all the genes. Then, we will extract for only those genes that are highly expressed in brain. (source for this geneset: [link](http://www.biorxiv.org/highwire/filestream/44068/field_highwire_adjunct_files/2/148247-3.xlsx))
+
+First step is to create filter file. The filter file for this case would be this,
+
+```
+exacnonpsych is.na(ExAC_AF)&ExACpLI>=0.9
+basic        grep("stop_gained",Consequence)
+```
