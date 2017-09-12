@@ -12,7 +12,7 @@ exacnonpsych is.na(ExAC_AF)
 polysift     SIFT=="deleterious"&PolyPhen=="damaging"
 basic        is.na(MAX_AF)
 ```
-It's very important that there shouldn't be any blank space within the expressions, for example, `ExAC_AF>0.001 & ExAC_AF_EAS>0.001` will not work. You should write as `ExAC_AF>0.001&ExAC_AF_EAS>0.001`
+It's very important that there shouldn't be any blank space within the expressions, for example, `ExAC_AF>0.001 & ExAC_AF_EAS>0.001` will not work but `ExAC_AF>0.001&ExAC_AF_EAS>0.001` will work.
 
 ### How to create a geneset file?
 
@@ -25,3 +25,7 @@ DUSP3
 UBTF
 STXBP5
 ```
+
+You can use multiple filter files and multiple geneset files in a single run. 
+
+Let's try a small tutorial.
