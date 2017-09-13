@@ -41,5 +41,5 @@ First step is to create filter file. The filter file for this case would be this
 
 ```
 exacnonpsych is.na(ExAC_AF)&ExACpLI>=0.9
-basic        grep("stop_gained",Consequence)
+basic        Consequence%like%"%stop_gained%"
 ```
