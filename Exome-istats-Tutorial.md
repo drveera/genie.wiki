@@ -1,4 +1,4 @@
-![framework](https://github.com/drveera/genie/blob/master/Screen%20Shot%202017-09-14%20at%2018.53.06.png)
+![Framework](https://github.com/drveera/genie/blob/master/Screen%20Shot%202017-09-14%20at%2019.38.03.png)
 To run istats, you need a filter file and an optional geneset file. 
 
 ### How to create a filter file?
