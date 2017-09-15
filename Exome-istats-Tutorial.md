@@ -4,7 +4,7 @@ First make sure you have genie scripts installed and working
 ```
 genie exome istats -h
 ```
-you should see a message like this 
+you should see a message like this, otherwise follow the instructions in this page ([https://github.com/drveera/genie](genie-homepage)
 
 ```
 usage:
@@ -20,6 +20,32 @@ options:
  --njobs=NUMBER number of parallel jobs; applicable only when running in front end
 ```
 - the `--exome` argument is to choose the exome dataset, you can choose either dbs or clinseq. If you don't use this argument, the default dataset will be clinseq. 
+- the `--filter` argument takes a file that contains the filter rules to apply. If you have multiple filter files, list all of them in a file, name it with `.list` extension and provide that file. 
+- the `--geneset` argument takes a file that contains the gene symbols (one per line). If you have multiple geneset files, list all in a file, name the file with `.list` extension and provide that file. 
+- other arguments are self explanatory. 
+- the only argument that is necessary is `--filter` and others are optional. 
+
+#### examples
+
+if I have just a single filter file, then
+```
+genie exome istats --filter=myfilter --out=some_name
+```
+if i have multiple filter files, then I will create a list file (myfilter.list, the extension `.list` is very important) containing absolute paths to each filter file (one per line) 
+```
+genie exome istats --filter=myfilter.list --out=somename 
+```
+If i have one filter file and one geneset file
+```
+genie exome istats --filter=myfilter --geneset=mygeneset --out=some_name
+```
+If i have multiple filter files and multiple geneset files, each group listed in , say myfilter.list and mygeneset.list
+
+```
+genie exome istats --filter=myfilter.list --geneset=mygeneset.list --out=some_name
+
+```
+
 To run istats, you need a filter file and an optional geneset file. 
 
 ### How to create a filter file?
