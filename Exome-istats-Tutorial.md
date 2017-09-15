@@ -4,7 +4,7 @@ First make sure you have genie scripts installed and working
 ```
 genie exome istats -h
 ```
-you should see a message like below, otherwise follow the instructions in this page ([https://github.com/drveera/genie](genie-homepage)
+you should see a message like below, otherwise follow the instructions in this page ([link](https://github.com/drveera/genie))
 ```
 usage:
  exome istats [options] --filter=FILE 
@@ -18,9 +18,6 @@ options:
  --dry-run      just show the codes
  --njobs=NUMBER number of parallel jobs; applicable only when running in front end
 ```
-
-
-
 
 - the `--exome` argument is to choose the exome dataset, you can choose either dbs or clinseq. If you don't use this argument, the default dataset will be clinseq. 
 - the `--filter` argument takes a file that contains the filter rules to apply. If you have multiple filter files, list all of them in a file, name it with `.list` extension and provide that file. 
@@ -56,12 +53,10 @@ genie exome istats --filter=myfilter.list --geneset=mygeneset.list --out=some_na
 
 ```
 
-To run istats, you need a filter file and an optional geneset file. 
 
 ### How to create a filter file?
 
-You need 2 pieces of information: exact names of the tables and exact names of the columns within each table. You can get this info from this page. 
-A filter file is a plain text file, with 2 columns (no column names). Each row in the first column should have a table name and the corresponding second column should have the expression (filter rule)
+You need 2 pieces of information: exact names of the tables and exact names of the columns within each table. You can get this info from this page ([link](https://github.com/drveera/genie/wiki/Available-Exome-Filters)). A filter file is a plain text file, with 2 columns (no column names). Each row in the first column should have a table name and the corresponding second column should have the expression (filter rule)
 
 An example filter file will look like this, 
 
@@ -71,6 +66,16 @@ polysift     SIFT=="deleterious"&PolyPhen=="damaging"
 basic        is.na(MAX_AF)
 ```
 It's very important that there shouldn't be any blank space within the expressions, for example, `ExAC_AF>0.001 & ExAC_AF_EAS>0.001` will not work but `ExAC_AF>0.001&ExAC_AF_EAS>0.001` will work.
+
+####About expressions
+
+| ﻿No. | Operation                | Operator | data type             | Example                        | Notes                                                                                        |
+|-----|--------------------------|----------|-----------------------|--------------------------------|----------------------------------------------------------------------------------------------|
+| 1.  | greater than             | >        | numeric               | ExAC_AF>0.001                  |                                                                                              |
+| 2.  | less than                | <        | numeric               |                                |                                                                                              |
+| 3.  | greater than or equal to | >=       | numeric               | ExAC_AF>=0.001                 |                                                                                              |
+| 4.  | equal to                 | ==       | numeric and character | Consequence=="stop-gain"       | for character it matches exactly and this can be a problem, try to avoid this, see below why |
+| 5.  | pattern match            | %like%   | character             | Consequence%like%"%stop-gain%" | see explanation below                                                                        |
 
 ### How to create a geneset file?
 
