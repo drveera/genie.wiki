@@ -4,8 +4,7 @@ First make sure you have genie scripts installed and working
 ```
 genie exome istats -h
 ```
-you should see a message like this, otherwise follow the instructions in this page ([https://github.com/drveera/genie](genie-homepage)
-
+you should see a message like below, otherwise follow the instructions in this page ([https://github.com/drveera/genie](genie-homepage)
 ```
 usage:
  exome istats [options] --filter=FILE 
@@ -19,6 +18,10 @@ options:
  --dry-run      just show the codes
  --njobs=NUMBER number of parallel jobs; applicable only when running in front end
 ```
+
+
+
+
 - the `--exome` argument is to choose the exome dataset, you can choose either dbs or clinseq. If you don't use this argument, the default dataset will be clinseq. 
 - the `--filter` argument takes a file that contains the filter rules to apply. If you have multiple filter files, list all of them in a file, name it with `.list` extension and provide that file. 
 - the `--geneset` argument takes a file that contains the gene symbols (one per line). If you have multiple geneset files, list all in a file, name the file with `.list` extension and provide that file. 
@@ -27,18 +30,25 @@ options:
 
 #### examples
 
-if I have just a single filter file, then
+if I have just a single filter file, I need to analyse dbs exomes then
 ```
-genie exome istats --filter=myfilter --out=some_name
+genie exome istats --exome=dbs --filter=myfilter --out=some_name
 ```
-if i have multiple filter files, then I will create a list file (myfilter.list, the extension `.list` is very important) containing absolute paths to each filter file (one per line) 
+if I have multiple filter files, then I will create a list file (myfilter.list, the extension `.list` is very important) containing absolute paths to each filter file (one per line) 
 ```
-genie exome istats --filter=myfilter.list --out=somename 
+genie exome istats --exome=dbs --filter=myfilter.list --out=somename 
+
 ```
-If i have one filter file and one geneset file
+If i have one filter file and one geneset file and want to analyse clinseq exomes 
 ```
+genie exome istats --exome=clinseq --filter=myfilter --geneset=mygeneset --out=some_name
+
+#I can also skip `--exome` argument, since the default is clinseq
+
 genie exome istats --filter=myfilter --geneset=mygeneset --out=some_name
 ```
+
+
 If i have multiple filter files and multiple geneset files, each group listed in , say myfilter.list and mygeneset.list
 
 ```
