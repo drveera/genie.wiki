@@ -67,7 +67,7 @@ basic        is.na(MAX_AF)
 ```
 It's very important that there shouldn't be any blank space within the expressions, for example, `ExAC_AF>0.001 & ExAC_AF_EAS>0.001` will not work but `ExAC_AF>0.001&ExAC_AF_EAS>0.001` will work.
 
-####About expressions
+#### About expressions
 
 | ﻿No. | Operation                | Operator | data type             | Example                        | Notes                                                                                        |
 |-----|--------------------------|----------|-----------------------|--------------------------------|----------------------------------------------------------------------------------------------|
@@ -77,6 +77,7 @@ It's very important that there shouldn't be any blank space within the expressio
 | 4.  | equal to                 | ==       | numeric and character | Consequence=="stop-gain"       | for character it matches exactly and this can be a problem, try to avoid this, see below why |
 | 5.  | pattern match            | %like%   | character             | Consequence%like%"%stop-gain%" | see explanation below                                                                        |
 
+Please use `%like%` operator instead of `==` operator. Because, 
 ### How to create a geneset file?
 
 A geneset file is just a file with list of gene symbols. 
