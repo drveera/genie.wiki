@@ -1,4 +1,25 @@
 ![Framework](https://github.com/drveera/genie/blob/master/Screen%20Shot%202017-09-14%20at%2019.38.03.png)
+
+First make sure you have genie scripts installed and working 
+```
+genie exome istats -h
+```
+you should see a message like this 
+
+```
+usage:
+ exome istats [options] --filter=FILE 
+
+options:
+ --exome=FILE   dbs or clinseq [default: clinseq]
+ --filter=FILE  file containing filter rules
+ --geneset=FILE geneset file
+ --out=PREFIX   outname prefix [default: out]
+ --nojob        to run frontend
+ --dry-run      just show the codes
+ --njobs=NUMBER number of parallel jobs; applicable only when running in front end
+```
+- the `--exome` argument is to choose the exome dataset, you can choose either dbs or clinseq. If you don't use this argument, the default dataset will be clinseq. 
 To run istats, you need a filter file and an optional geneset file. 
 
 ### How to create a filter file?
