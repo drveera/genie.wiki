@@ -1,4 +1,6 @@
 
+I'll update this as soon as possible. Now its not complete. 
+
 | No. | Tables       | Columns       | Values                                                                       | Description | Example query       | Notes |
 |-----|--------------|---------------|------------------------------------------------------------------------------|-------------|---------------------|-------|
 | 1   | exacnonpsych | ExAC_AF       | 0-1                                                                          |             | ExAC_AF > 0.01      |       |
