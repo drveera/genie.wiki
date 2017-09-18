@@ -74,7 +74,7 @@ It's very important that there shouldn't be any blank space within the expressio
 | 1.  | greater than             | >         | numeric               | ExAC_AF>0.001                  |                                                                                              |
 | 2.  | less than                | <         | numeric               |                                |                                                                                              |
 | 3.  | greater than or equal to | >=        | numeric               | ExAC_AF>=0.001                 |                                                                                              |
-| 4.  | equal to                 | =         | numeric and character |                                | for character it matches exactly and this can be a problem, try to avoid this, see below why |
+| 4.  | equal to                 | ==        | numeric and character |                                | for character it matches exactly and this can be a problem, try to avoid this, see below why |
 | 5.  | pattern match            | %like%    | character             | Consequence%like%"%stop-gain%" | this matches pattern, note the % symbol between the query word                               |
 | 6.  | is not available         | is.na(..) | NA                    | is.na(ExAC_AF)                 |                                                                                              |
 
