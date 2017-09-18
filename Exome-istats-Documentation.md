@@ -53,6 +53,9 @@ genie exome istats --filter=myfilter.list --geneset=mygeneset.list --out=some_na
 
 ```
 
+### Output
+
+The output file is sample wise summary stats as created by 'plinkseq istats` (see this [link](https://atgu.mgh.harvard.edu/plinkseq/stats.shtml#ind) ). This can be further used to run analysis in R with your phenotype and covariate files. 
 
 ### How to create a filter file?
 
