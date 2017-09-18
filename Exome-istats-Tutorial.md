@@ -69,15 +69,24 @@ It's very important that there shouldn't be any blank space within the expressio
 
 #### About expressions
 
-| ﻿No. | Operation                | Operator | data type             | Example                        | Notes                                                                                        |
-|-----|--------------------------|----------|-----------------------|--------------------------------|----------------------------------------------------------------------------------------------|
-| 1.  | greater than             | >        | numeric               | ExAC_AF>0.001                  |                                                                                              |
-| 2.  | less than                | <        | numeric               |                                |                                                                                              |
-| 3.  | greater than or equal to | >=       | numeric               | ExAC_AF>=0.001                 |                                                                                              |
-| 4.  | equal to                 | ==       | numeric and character | Consequence=="stop-gain"       | for character it matches exactly and this can be a problem, try to avoid this, see below why |
-| 5.  | pattern match            | %like%   | character             | Consequence%like%"%stop-gain%" | see explanation below                                                                        |
+| ﻿No. | Operation                | Operator  | data type             | Example                        | Notes                                                                                        |
+|-----|--------------------------|-----------|-----------------------|--------------------------------|----------------------------------------------------------------------------------------------|
+| 1.  | greater than             | >         | numeric               | ExAC_AF>0.001                  |                                                                                              |
+| 2.  | less than                | <         | numeric               |                                |                                                                                              |
+| 3.  | greater than or equal to | >=        | numeric               | ExAC_AF>=0.001                 |                                                                                              |
+| 4.  | equal to                 | =         | numeric and character |                                | for character it matches exactly and this can be a problem, try to avoid this, see below why |
+| 5.  | pattern match            | %like%    | character             | Consequence%like%"%stop-gain%" | this matches pattern, note the % symbol between the query word                               |
+| 6.  | is not available         | is.na(..) | NA                    | is.na(ExAC_AF)                 |                                                                                              |
 
-Please use `%like%` operator instead of `==` operator. Because, 
+Please use `%like%` operator instead of `==` operator. Because,`==` matches exactly, so you will miss variants that contains additional annotation value in the same cell. For example, see below table,
+
+| Variant | C1  | C1=="A" | C1%like%"%A%" |
+|---------|-----|---------|---------------|
+| snp1    | A   | TRUE    | TRUE          |
+| snp2    | A,B | FALSE   | TRUE          |
+
+You will miss snp2 if you use C1=="A" as your query. 
+
 ### How to create a geneset file?
 
 A geneset file is just a file with list of gene symbols. 
@@ -101,7 +110,7 @@ Let's filter variants that are
 
 First we will extract for all the genes. Then, we will extract for only those genes that are highly expressed in brain. (source for this geneset: [link](http://www.biorxiv.org/highwire/filestream/44068/field_highwire_adjunct_files/2/148247-3.xlsx))
 
-First step is to create filter file. The filter file for this case would be this,
+First step is to create filter file. The filter file for this case would be this, 
 
 ```
 exacnonpsych is.na(ExAC_AF)&ExACpLI>=0.9
