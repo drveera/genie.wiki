@@ -1,5 +1,5 @@
 
-I'll update this as soon as possible. Now its not complete. 
+Not everything listed here. I'll update this as soon as possible.
 
 | No. | Tables       | Columns       | Values                                                                       | Description | Example query       | Notes |
 |-----|--------------|---------------|------------------------------------------------------------------------------|-------------|---------------------|-------|
